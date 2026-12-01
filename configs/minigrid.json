@@ -1,0 +1,179 @@
+{
+  "common": {
+    "env": "minigrid",
+    "dataset": "datasets/minigrid",
+    "episodes": 1000,
+    "max_steps": 50,
+    "gamma": 0.99,
+    "seed": 0,
+    "eval_every": 0,
+    "probe_levels": 0,
+    "features": 385,
+    "actions": 7,
+    "device": "cuda",
+    "optimizer_device": "cuda",
+    "torch_threads": 1,
+    "vision_path": "assets/dinov3",
+    "model_path": "assets/tabpfn/tabpfn-v3.5-20260909.safetensors",
+    "dataset_sha256": "cd09899af65287129baa467b1f0dd6352e11a5a2cfbe092efa26e21b5fcd90f1",
+    "sampling": "uniform shuffled cycles over the approved64training levels",
+    "task_sharing": "one shared policy/context across the64FourRooms navigation levels",
+    "reward": "native MiniGrid reward, including one zero-reward initialization done action",
+    "observation": "full-grid RGB letterboxed to square; DINO384 plus remaining time; no mission/symbolic state",
+    "reset_native_steps": 1,
+    "final_splits": [
+      "train",
+      "test"
+    ],
+    "incremental_replay": true,
+    "protocol": "fourrooms_fixed_64_32",
+    "sandbox_audit": "datasets/minigrid/reset_frames.json",
+    "sandbox_audit_sha256": "db2843c255801b30691769233f23b58db8f58fc150afa8fca3bb60d6603b7c82",
+    "dataset_levels": 96,
+    "vision_cache_size": 8192
+  },
+  "algorithms": {
+    "VIMC-Pro": {
+      "budget": 32768,
+      "epsilon0": 0.7,
+      "epsilon_decay": 0.99,
+      "epsilon_min": 0.1,
+      "n_estimators": 8,
+      "admission_rule": "all",
+      "context_strategy": "group_per_mc_v1",
+      "group_per": {
+        "within_group": "alternate_sides_raw",
+        "fit_capacity": 8192,
+        "max_guaranteed_groups": 6144,
+        "extra_keep_fraction": 0.5,
+        "cosine_threshold": 0.995,
+        "time_bin_width": 5,
+        "similarity_mode": "hard_time_bin",
+        "overflow_policy": "keep"
+      },
+      "reuse_frozen_weights": true,
+      "lightweight_context_pending": true
+    },
+    "VIMC": {
+      "budget": 8192,
+      "epsilon0": 0.7,
+      "epsilon_decay": 0.99,
+      "epsilon_min": 0.1,
+      "n_estimators": 8,
+      "reuse_frozen_weights": true,
+      "lightweight_context_pending": true,
+      "admission_rule": "all",
+      "context_strategy": "fifo",
+      "fast_numeric_preprocessing": true
+    },
+    "icr_nd": {
+      "budget": 8192,
+      "epsilon0": 0.7,
+      "epsilon_decay": 0.99,
+      "epsilon_min": 0.1,
+      "n_estimators": 8,
+      "reuse_frozen_weights": true,
+      "lightweight_context_pending": true,
+      "admission_rule": "strict_q95_retained_episodes",
+      "context_strategy": "nd",
+      "fqi_iterations": 10,
+      "target_jitter": 0.0001,
+      "fqi_query_batch": 128,
+      "deduplicate_fqi_queries": true
+    },
+    "knn_td": {
+      "budget": 8192,
+      "epsilon0": 0.7,
+      "epsilon_decay": 0.99,
+      "epsilon_min": 0.1,
+      "n_estimators": 8,
+      "reuse_frozen_weights": true,
+      "lightweight_context_pending": false,
+      "admission_rule": "all",
+      "context_strategy": "fifo",
+      "knn_k": 5,
+      "td_learning_rate": 0.1,
+      "trace_lambda": 0.0,
+      "prototype_initialization": "neighbor_interpolation",
+      "normalization": "online_training_variance_floor_1e-6"
+    },
+    "extratrees_mc": {
+      "budget": 8192,
+      "epsilon0": 0.7,
+      "epsilon_decay": 0.99,
+      "epsilon_min": 0.1,
+      "n_estimators": 8,
+      "reuse_frozen_weights": true,
+      "lightweight_context_pending": true,
+      "admission_rule": "all",
+      "context_strategy": "fifo",
+      "trees": 128,
+      "tree_jobs": 4,
+      "tree_predict_jobs": 1,
+      "fast_tree_exploration": true
+    },
+    "dqn": {
+      "learning_rate": 0.0005,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 64,
+      "train_freq": 1,
+      "gradient_steps": 1,
+      "target_update_interval": 500,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 0.95,
+      "exploration_final_eps": 0.1,
+      "hidden": [
+        64,
+        64
+      ]
+    },
+    "ppo": {
+      "learning_rate": 0.0003,
+      "rollout_steps": 2048,
+      "batch_size": 64,
+      "gae_lambda": 0.95,
+      "hidden": [
+        64,
+        64
+      ],
+      "n_epochs": 10,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 1.0
+    },
+    "trpo": {
+      "learning_rate": 0.001,
+      "rollout_steps": 512,
+      "batch_size": 512,
+      "gae_lambda": 0.98,
+      "hidden": [
+        64,
+        64
+      ],
+      "target_kl": 0.01,
+      "cg_max_steps": 15,
+      "cg_damping": 0.001,
+      "n_critic_updates": 20
+    },
+    "rainbow": {
+      "learning_rate": 6.25e-05,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "train_freq": 4,
+      "target_update_interval": 1000,
+      "hidden": 512,
+      "atoms": 51,
+      "vmin": -100,
+      "vmax": 20,
+      "noisy_std": 0.5,
+      "n_step": 3,
+      "alpha": 0.5,
+      "beta_start": 0.4,
+      "adam_eps": 0.00015,
+      "gradient_clip": 10.0,
+      "priority_eps": 1e-06
+    }
+  }
+}

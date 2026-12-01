@@ -1,0 +1,50 @@
+{
+  "version": "minigrid_navigation_sp3to5_fixed_v1",
+  "status": "USER_APPROVED_FOR_TRAINING",
+  "train": 64,
+  "test": 32,
+  "env_id": "MiniGrid-FourRooms-v0",
+  "canvas": [
+    19,
+    19
+  ],
+  "task": "navigate to green goal in the same 8x8 room; no keys, doors, pickups, hazards or mission choice",
+  "shortest_atomic_steps": [
+    3,
+    5
+  ],
+  "quotas": {
+    "train": {
+      "3": 22,
+      "4": 22,
+      "5": 20
+    },
+    "test": {
+      "3": 11,
+      "4": 11,
+      "5": 10
+    }
+  },
+  "versions": {
+    "minigrid": "2.3.1",
+    "gymnasium": "1.1.1",
+    "numpy": "2.0.2"
+  },
+  "selection": "seed0..9999; same room; 3..5 exact primitive actions; structural D4 dedup ignoring heading; additional local8x8-room task D4 dedup ignoring all wall gaps and outside rooms; hash order within length3/4/5,33/33/30 selected; each consecutive triple train/train/test",
+  "candidate_pool_full_unique": 736,
+  "candidate_pool_local_unique": 212,
+  "native_verified": 96,
+  "sandbox_verified": 96,
+  "training_started": false,
+  "observation": "unchanged full-grid RGB; room crops in review only, not a proposed policy observation change",
+  "native_actions": 7,
+  "solver_actions": "native shortest BFS checked all7; solutions only need0left/1right/2forward",
+  "uniform_random_7_actions_50_steps": {
+    "mean": 0.14549172073193828,
+    "minimum": 0.033799948297408046,
+    "maximum": 0.3696242439136642
+  },
+  "random_baseline_note": "Exact absorbing Markov-chain calculation on fixed native transitions, no learning, not selected by this result; not a trained-policy estimate.",
+  "sandbox_exact_frames": 477,
+  "approved_candidate_version": "minigrid_navigation_sp3to5_review_v1"
+}

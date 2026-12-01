@@ -1,0 +1,271 @@
+{
+  "seed": 0,
+  "scene": "warren",
+  "n_lanes": 4,
+  "shared_context": true,
+  "rounds": 250,
+  "total_training_episodes": 1000,
+  "initial_context_rows": 980,
+  "admission_rule": "all",
+  "strategy": "pinned_fifo",
+  "budget": 32768,
+  "gamma": 0.99,
+  "max_steps": 1000,
+  "physics_dt": 0.02,
+  "physics_substeps": 5,
+  "visual": {
+    "checkpoint": "assets/dinov3",
+    "hidden_size": 384,
+    "num_register_tokens": 4,
+    "input_resolution": [
+      1280,
+      720
+    ],
+    "resize": [
+      224,
+      224
+    ],
+    "interpolation": "PIL bilinear",
+    "crop": false,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "pooling": "last_hidden_state: CLS + patch mean excluding registers",
+    "dtype": "float32",
+    "frozen": true,
+    "history_frames": 0
+  },
+  "features": {
+    "visual": 768,
+    "action_history": 90,
+    "history_length": 10,
+    "state": 858,
+    "query": 867,
+    "history_padding": "left zero slots; oldest to newest",
+    "candidate_action_onehot": 9
+  },
+  "actions": [
+    {
+      "id": 0,
+      "throttle": 0,
+      "steering": 0,
+      "brake": 1
+    },
+    {
+      "id": 1,
+      "throttle": 0.35,
+      "steering": 0,
+      "brake": 0
+    },
+    {
+      "id": 2,
+      "throttle": 0.35,
+      "steering": -0.65,
+      "brake": 0
+    },
+    {
+      "id": 3,
+      "throttle": 0.35,
+      "steering": 0.65,
+      "brake": 0
+    },
+    {
+      "id": 4,
+      "throttle": -0.35,
+      "steering": 0,
+      "brake": 0
+    },
+    {
+      "id": 5,
+      "throttle": -0.35,
+      "steering": -0.65,
+      "brake": 0
+    },
+    {
+      "id": 6,
+      "throttle": -0.35,
+      "steering": 0.65,
+      "brake": 0
+    },
+    {
+      "id": 7,
+      "throttle": 0,
+      "steering": -0.65,
+      "brake": 1
+    },
+    {
+      "id": 8,
+      "throttle": 0,
+      "steering": 0.65,
+      "brake": 1
+    }
+  ],
+  "reset": {
+    "lateral_uniform": [
+      -0.1,
+      0.1
+    ],
+    "yaw_degrees_uniform": [
+      -5,
+      5
+    ],
+    "zero_linear_and_angular_velocity": true,
+    "coordinate_unit": "native Unity simulation coordinate; not scaled telemetry"
+  },
+  "exploration": {
+    "formula": "max(0.01, 0.7*(0.01/0.7)**(e/600))",
+    "counter": "global_online_episode_id",
+    "first_episode": 0,
+    "experts_and_evaluation_count": false,
+    "lane_episode": "4*round+lane"
+  },
+  "tabpfn": {
+    "version": "9.0.0",
+    "checkpoint": "assets/tabpfn/tabpfn-v3.5-20260909.safetensors",
+    "n_estimators": 8,
+    "device": "cuda",
+    "random_state": 0,
+    "fit_mode": "fit_with_cache",
+    "keep_cache_on_device": true,
+    "n_preprocessing_jobs": 1,
+    "inference_precision": "library default",
+    "frozen": true
+  },
+  "evaluation": {
+    "after_episodes": [
+      64,
+      128,
+      192
+    ],
+    "seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009
+    ],
+    "final_seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015,
+      20016,
+      20017,
+      20018,
+      20019,
+      20020,
+      20021,
+      20022,
+      20023,
+      20024,
+      20025,
+      20026,
+      20027,
+      20028,
+      20029,
+      20030,
+      20031
+    ],
+    "epsilon": 0,
+    "admit": false
+  },
+  "arm": "donkey",
+  "admission_strict": false,
+  "admission_reference": "all complete trajectories; no admission filtering",
+  "round_admission_order": "increasing global episode id",
+  "algorithm": "actual complete-trajectory MC return regression; gamma .99; no bootstrap",
+  "tabpfn_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "vision_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+  "eviction": {
+    "rule": "expert prefix pinned, online FIFO",
+    "expert_rows": 980,
+    "online_capacity": 31788,
+    "online_fit_capacity": 31788
+  },
+  "reward": {
+    "name": "donkey",
+    "version": 2,
+    "cte_limit_native": 3.857421875,
+    "track_width_native": 7.71484375,
+    "speed_reference_native": 22.22222222222222,
+    "mc_target": "discounted_return",
+    "time_limit": "finite_horizon_zero_tail",
+    "decision_seconds": 0.1
+  },
+  "environment": {
+    "id": "donkey-warren-whitelines-v3-20261103",
+    "protocol": "donkey-mc-sync-v3",
+    "simulator_sha256": "aface93e9525d6f4ee1ba1ea1f7a857c6a0afbba0858118d8ea0b3ed584d485e",
+    "renderer": "llvmpipe",
+    "render_threads": 8,
+    "vector_width": 128,
+    "physics_dt": 0.02,
+    "physics_substeps": 5,
+    "wheel_internal_substeps": 5,
+    "frame_size": [
+      1280,
+      720
+    ],
+    "max_steps": 1000,
+    "cte_limit_native": 3.857421875,
+    "road_definition": {
+      "rule": "white_inner_edges_mesh_uv",
+      "source_texture_sha256": "b35a2b87917d6a830f39d8cea03f9b90a936f6b791b78e6fd731b08e8c72677d",
+      "texture_size": [
+        1024,
+        1024
+      ],
+      "white_row_bands": [
+        [
+          94,
+          117
+        ],
+        [
+          908,
+          936
+        ]
+      ],
+      "uv_low": 0.11328125,
+      "uv_high": 0.884765625,
+      "mesh_width_native": 10.0,
+      "track_width_native": 7.71484375,
+      "cte_limit_native": 3.857421875,
+      "vehicle_reference": "rigidbody_center_xz",
+      "seam": "join adjacent closing cross sections; validate gap <= two sample spacings",
+      "progress_rule": "ordered_net_arc_from_finish_origin"
+    }
+  },
+  "initial_expert_episodes": 5,
+  "warm_start": {
+    "manifest": "assets/donkey/experts/manifest.json",
+    "manifest_sha256": "324ba3b32e38fdcced8fd39cbd512e137f146f90904e253ab1c023395bb62855",
+    "exploration_round_offset": 0
+  },
+  "training_seed_stride": 100000,
+  "method_id": "VIMC",
+  "fast_numeric_preprocessing": true
+}

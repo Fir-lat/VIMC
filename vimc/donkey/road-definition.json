@@ -1,0 +1,26 @@
+{
+  "rule": "white_inner_edges_mesh_uv",
+  "source_texture_sha256": "b35a2b87917d6a830f39d8cea03f9b90a936f6b791b78e6fd731b08e8c72677d",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "white_row_bands": [
+    [
+      94,
+      117
+    ],
+    [
+      908,
+      936
+    ]
+  ],
+  "uv_low": 0.11328125,
+  "uv_high": 0.884765625,
+  "mesh_width_native": 10.0,
+  "track_width_native": 7.71484375,
+  "cte_limit_native": 3.857421875,
+  "vehicle_reference": "rigidbody_center_xz",
+  "seam": "join adjacent closing cross sections; validate gap <= two sample spacings",
+  "progress_rule": "ordered_net_arc_from_finish_origin"
+}

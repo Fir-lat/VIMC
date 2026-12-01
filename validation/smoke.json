@@ -1,0 +1,394 @@
+{
+  "profile": "smoke",
+  "date": "2026-11-30",
+  "training_seed": 0,
+  "host": "Darwin arm64",
+  "device": "cpu",
+  "python": "3.11.8",
+  "package_versions": {
+    "torch": "2.7.1",
+    "torchvision": "0.22.1",
+    "numpy": "1.26.4",
+    "transformers": "4.57.1",
+    "tabpfn": "9.0.0",
+    "scikit-learn": "1.6.1",
+    "stable-baselines3": "2.6.0",
+    "sb3-contrib": "2.6.0",
+    "jax": "0.4.38",
+    "jaxlib": "0.4.38",
+    "pillow": "12.3.0",
+    "matplotlib": "3.11.2"
+  },
+  "installation": "Independent Git clone, fresh Python environment, requirements.txt and bundled assets.",
+  "paper_matrix": {
+    "configurations": 504,
+    "training_episode_budget": 648000,
+    "full_budget_runs_executed": 0
+  },
+  "smoke_matrix": {
+    "passed": 63,
+    "training_episodes": 252,
+    "final_evaluation_episodes": 117,
+    "runs": {
+      "minigrid": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "aa91e71f9cf388b44798014843ba502b9c7256df8cbc62ff7d5181ee75de4c0c"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "9a81eaa8ec0b9f8bd98e00d33accf0b0a6a97cf53f82d414f2b2d18d65e338f3"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "5f0d026f39648ecd8044ac1694bd1760b453bfcc0e3185f50f9e51a7ff07093e"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "514427d3ef89cb801ef836e22fb8f76bf1183d7cfb17c25b3ffd9d4ec89eed24"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "db61e09d2e3413b09674dff370ab39b99846ca1466b64fe8ed2a74ac5da56f2d"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "138739454cd11d61da6b3adc0321b1199a707e71e0b53589ff1fe68cf435c2d3"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "5a7d4f88f3dd47f313f934e119d8c7a249c85f9a475b659ed4273efd1338718b"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "2f3c68603a9e322d655baab1bee39caf3441489ced27d869e250e427c2bb5c2d"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "7259108974fbbe97085e1cb072356cdce49fc37a10881abccbbad5c194fcbe31"
+        }
+      },
+      "cleaner": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "e910c2256d55d219623d10baf20fc3f3c9582f808838a8c0f54fb5e530c14812"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "92b418f60637c2358caa9633a6cb02a764043ad128dc25d8dedf604ae6ae7541"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "672736fc57ff661c157fef9bb3a46ce42d8977f797dc69fde5a4dfc1e5223b62"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "910093e0de7a704da807a6a6c2a823b3fa83ff917cdeb566520e89636e23b24b"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "b9f66be8cf07f3f972ef29bec940ad760cf3a03169f4c31ebd22b036aa2a8bff"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "40a94ab9dfeb3a19139787939c4975129f30174931c7056ecb46b9f032f8aeb8"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "b278efe288394f06efe31affcbad75d061558f704b26fcce47fe8e1d388003b2"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "ade46c79be571fe8b00e3542ad08b579f4bb4d891062095294e19b3d6a7f943e"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "40725f37edfce4dcc3db1d33c8f7c8bd21c863fb74d6ad511a912efdd659c9e7"
+        }
+      },
+      "maze": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "d24f8184e086e082275267ea7dad98121afee2b6ca1ad76a68636aeebb0469c9"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "4400fbdc4f75cedd65eea4934cc7e795f4c1db43ba859af914a4fa68f3f66e97"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "df7f75ff87fffbde5471cc069e5c20332df3ea0c8ef08b60669d647dade0d389"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "8d38d83a46dd520407aefc383f330afbfa6750378ef21349344214f2de1de22f"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "3d3fba81dac0073721268733df3fd7803a3f0bc21baec67a3db7c6847d42aea9"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "8f0a71b710a5ae00f92ed73d066df5e1ed98772787e9acde649c9435dd2a3647"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "37c413543dfcf66d23f84ae2df626f6299a3858769e17ed76fec974cb035ca48"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "8047a2f012570ec1733b20c23e79e69501f2cdf292cd1fd9d6e24ff4e60d7abf"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "6f9f786abc2c00b031ffb2bb469747ff0fdb5f02e083c98852a2ee21263551f7"
+        }
+      },
+      "minesweeper": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "17097cf36183d3c3aacff7ff31f6256bfd24f53c8dac8ca49b81962df55ccac9"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "8deaca92259c6634d30d0e2383dcf5bdc3e29091b366bcee4eb26b6e23c92f9c"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "596c0003cf707b0e7a7065707c3ec1ae6935a4d3042efd46927f76b7e87f41da"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "3d1c3e6932ebe694280d485d88289fc78de1e064d0b4e329354ec855e9b36c7a"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "582cfcfd1ef003ee8bc58f5fe68c41f5db80d229409dd5106a498f5a833f7ef8"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "9b2aee0d4530a10c2aa3e74a1941d217df507a51e11d6b828b7863424602226b"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "c3ca43f5836a30fe7489da2787159360d5f8acc7de6ab386d6464c68c784ad8f"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "a5acb4727a2620001d7ea4348d197a10c6df5d7fd4ad21e746106141cac0b84b"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "f8f30c30c5501d33af7c2e64ec2ef2ad6783f1c8382f9a56e7c24df1e8d7cadb"
+        }
+      },
+      "tetris": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "30db9b15340bd5088e40e92ec47ade35b3d0810c46faa585ad8beb0a069c9022"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "73b4109c97e9e69874715260aca236ff8ef061964327deda8f800d5a15b71a57"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "27a4bed1dc4b9111ed4018a56ff821ec1c0e2ab410913e6d3fb37383773ea06c"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "9bb179bc0c6f271761c319818af380de9247649ce3a5d411811f59ee8e085c4e"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "b0ba6c3f3e26d5818d38298d4f6e9ec0ce7ed9879fbbfaed18331102a831051b"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "21439e19ee43ace617d37c3803c90a4d3bfa159a706d184453f01d600e7bb596"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "e7f3f73a0a70559f8dacd84d8d4ac819d66d443345a0eecfb7a63d9b5a6ec61d"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "db631aff1d1232d00d50ddff27c57fd27e2b04476314322f4be5766bc56dec53"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "7640d50e92ce9217d9eac0b8db1393e1749cd00f99b693c4ac38c6fa65ba90b1"
+        }
+      },
+      "pacman": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "c56bbf8e1242ff37902c7e98f79acaf6dd245f7832916b3d841a87317e6058c9"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "6e0f357537e50d654678f5d8df113a8b6e6d2fbac09a3d1f48bd73331e04385c"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "f6196aea4c76a498ea140ceae7604ee6646176373676377913d81b4486de0888"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "33824c44d1d0cfee53d10a037d91733ff7c2a381d47ec83455230a3030de640e"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "9a30c69c466dd6d887b30b7f3c9cbc4dd35dc95c83d0f713eba7f3c8d0e037e8"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "f23feb1fc246b0cdbdf3264d4e0e8f91cc21dc96e778a44d3cf316bbd0bc6d08"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "9d6ca0d17ff2ad46374fa0e90140c8f2be604d27cc63d2dece137fe8756389ea"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "7381633c65d6519707323042a481eb3367ccd7432510e7690fc4c89c5e877214"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 2,
+          "run_fingerprint": "de398a33a9c0c1ff1d0d47334ed9e15fb67a6a4414583fb343d191d4bb8cca10"
+        }
+      },
+      "donkey": {
+        "VIMC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "6631de2690f091ce241081d2cfc96db394218836f8565a722bc6d7e6f6a7f0f4"
+        },
+        "VIMC-Pro": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "b8d5ac4c85c02b921287fba4b3efed9cd89c71dc1db8f5d31e2e629d725fb799"
+        },
+        "ICR-RL": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "4ad9428bf3c4a268df2250bda4c147690cc0de2d9e4b6708aef88e981b8be8da"
+        },
+        "KNN-TD": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "381308273a76803d9172b3ddbf59904346181793ff012593a9f137fbc2e13144"
+        },
+        "ExtraTrees-MC": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "2a461c945fbf82fb6653c787dc9ce5f60917ac1a2cd914e262d877f880098459"
+        },
+        "DQN": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "202c861123b1ecd427ef918c1f195005cae3acb297bd8c758f0eacfbc81d8515"
+        },
+        "Rainbow": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "d6dda42e69e0428d317b80fc3c9564907c660a543c564b1b53f13085c5e4b7f6"
+        },
+        "PPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "afa952a67158b05edc920ee8835041102ec7ce7f7474c3eb0ce927c0465a849d"
+        },
+        "TRPO": {
+          "training_episodes": 4,
+          "final_evaluation_episodes": 1,
+          "run_fingerprint": "c8f64cf39fa92820faef97dde1576e9d31a9d8ec6e7bc484706f4d2f0c0c7886"
+        }
+      }
+    }
+  },
+  "donkey_player": {
+    "system": "Debian 12 x86-64, local Lima/QEMU",
+    "renderer": "llvmpipe (LLVM 15.0.7, 128 bits)",
+    "bridge_python": "3.11.2 (Debian system interpreter, standard-library Unity process bridge only)",
+    "protocol": "donkey-mc-sync-v3",
+    "observed_rgb_dimensions": [
+      1280,
+      720
+    ],
+    "acknowledged_substeps": 5,
+    "full_expert_bank": {
+      "episodes": 5,
+      "transitions": 980
+    }
+  },
+  "additional_regression_check": {
+    "weights_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+    "environment": "pacman",
+    "real_transitions": 16,
+    "distinct_targets": 6,
+    "ensemble_members": 8,
+    "finite_predictions": true
+  },
+  "additional_driving_regression_check": {
+    "expert_rows": 980,
+    "fit_rows": 24,
+    "input_width": 867,
+    "estimators": 8,
+    "finite_action_values": 9
+  }
+}

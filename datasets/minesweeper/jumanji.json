@@ -1,0 +1,12 @@
+{
+  "game": "minesweeper",
+  "commit": "be60de60db789cb708224523ced5271294584a6a",
+  "split_kind": "unique_layout",
+  "initial_identities": 96,
+  "train64_test32": true,
+  "native_viewer": true,
+  "reset_warmup": 0,
+  "identity_kind": "initial_state",
+  "test_repeats": 1,
+  "test_stream_policy": "first pre-fixed replicate for 2048/Snake; same fixed32 across all training seeds"
+}

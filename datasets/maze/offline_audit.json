@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "maze_train_000",
+    "shortest_steps": 5,
+    "start": [
+      2,
+      5
+    ],
+    "target": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_001",
+    "shortest_steps": 10,
+    "start": [
+      5,
+      0
+    ],
+    "target": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_002",
+    "shortest_steps": 8,
+    "start": [
+      4,
+      3
+    ],
+    "target": [
+      1,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_003",
+    "shortest_steps": 6,
+    "start": [
+      0,
+      2
+    ],
+    "target": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_004",
+    "shortest_steps": 2,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      4,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_005",
+    "shortest_steps": 9,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_006",
+    "shortest_steps": 5,
+    "start": [
+      4,
+      2
+    ],
+    "target": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_007",
+    "shortest_steps": 1,
+    "start": [
+      3,
+      0
+    ],
+    "target": [
+      4,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_008",
+    "shortest_steps": 4,
+    "start": [
+      2,
+      3
+    ],
+    "target": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_009",
+    "shortest_steps": 2,
+    "start": [
+      2,
+      3
+    ],
+    "target": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_010",
+    "shortest_steps": 2,
+    "start": [
+      3,
+      2
+    ],
+    "target": [
+      4,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_011",
+    "shortest_steps": 7,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      3,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_012",
+    "shortest_steps": 14,
+    "start": [
+      5,
+      0
+    ],
+    "target": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_013",
+    "shortest_steps": 8,
+    "start": [
+      4,
+      1
+    ],
+    "target": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_014",
+    "shortest_steps": 7,
+    "start": [
+      4,
+      0
+    ],
+    "target": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_015",
+    "shortest_steps": 7,
+    "start": [
+      4,
+      3
+    ],
+    "target": [
+      4,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_016",
+    "shortest_steps": 5,
+    "start": [
+      0,
+      2
+    ],
+    "target": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_017",
+    "shortest_steps": 4,
+    "start": [
+      4,
+      5
+    ],
+    "target": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_018",
+    "shortest_steps": 6,
+    "start": [
+      1,
+      0
+    ],
+    "target": [
+      4,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_019",
+    "shortest_steps": 7,
+    "start": [
+      3,
+      4
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_020",
+    "shortest_steps": 8,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      5,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_021",
+    "shortest_steps": 8,
+    "start": [
+      4,
+      2
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_022",
+    "shortest_steps": 2,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_023",
+    "shortest_steps": 1,
+    "start": [
+      1,
+      0
+    ],
+    "target": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_024",
+    "shortest_steps": 7,
+    "start": [
+      4,
+      4
+    ],
+    "target": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_025",
+    "shortest_steps": 3,
+    "start": [
+      4,
+      4
+    ],
+    "target": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_026",
+    "shortest_steps": 8,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_027",
+    "shortest_steps": 13,
+    "start": [
+      4,
+      0
+    ],
+    "target": [
+      5,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_028",
+    "shortest_steps": 6,
+    "start": [
+      1,
+      2
+    ],
+    "target": [
+      3,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_029",
+    "shortest_steps": 10,
+    "start": [
+      3,
+      4
+    ],
+    "target": [
+      1,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_030",
+    "shortest_steps": 10,
+    "start": [
+      4,
+      4
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_031",
+    "shortest_steps": 1,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_032",
+    "shortest_steps": 9,
+    "start": [
+      2,
+      5
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_033",
+    "shortest_steps": 6,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_034",
+    "shortest_steps": 8,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      1,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_035",
+    "shortest_steps": 8,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_036",
+    "shortest_steps": 9,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_037",
+    "shortest_steps": 6,
+    "start": [
+      0,
+      4
+    ],
+    "target": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_038",
+    "shortest_steps": 3,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_039",
+    "shortest_steps": 5,
+    "start": [
+      2,
+      2
+    ],
+    "target": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_040",
+    "shortest_steps": 6,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      4,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_041",
+    "shortest_steps": 5,
+    "start": [
+      2,
+      3
+    ],
+    "target": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_042",
+    "shortest_steps": 6,
+    "start": [
+      0,
+      2
+    ],
+    "target": [
+      4,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_043",
+    "shortest_steps": 3,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_044",
+    "shortest_steps": 14,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      5,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_045",
+    "shortest_steps": 2,
+    "start": [
+      4,
+      5
+    ],
+    "target": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_046",
+    "shortest_steps": 1,
+    "start": [
+      3,
+      4
+    ],
+    "target": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_047",
+    "shortest_steps": 5,
+    "start": [
+      4,
+      5
+    ],
+    "target": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_048",
+    "shortest_steps": 4,
+    "start": [
+      2,
+      1
+    ],
+    "target": [
+      4,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_049",
+    "shortest_steps": 1,
+    "start": [
+      0,
+      0
+    ],
+    "target": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "maze_train_050",
+    "shortest_steps": 2,
+    "start": [
+      1,
+      2
+    ],
+    "target": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_051",
+    "shortest_steps": 9,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      3,
+      0
+    ]
+  },
+  {
+    "id": "maze_train_052",
+    "shortest_steps": 8,
+    "start": [
+      2,
+      2
+    ],
+    "target": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_053",
+    "shortest_steps": 12,
+    "start": [
+      5,
+      2
+    ],
+    "target": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_054",
+    "shortest_steps": 7,
+    "start": [
+      0,
+      0
+    ],
+    "target": [
+      4,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_055",
+    "shortest_steps": 3,
+    "start": [
+      0,
+      2
+    ],
+    "target": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_056",
+    "shortest_steps": 4,
+    "start": [
+      2,
+      5
+    ],
+    "target": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_057",
+    "shortest_steps": 4,
+    "start": [
+      0,
+      3
+    ],
+    "target": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "maze_train_058",
+    "shortest_steps": 4,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_059",
+    "shortest_steps": 4,
+    "start": [
+      1,
+      2
+    ],
+    "target": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "maze_train_060",
+    "shortest_steps": 10,
+    "start": [
+      4,
+      0
+    ],
+    "target": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_061",
+    "shortest_steps": 7,
+    "start": [
+      4,
+      5
+    ],
+    "target": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "maze_train_062",
+    "shortest_steps": 11,
+    "start": [
+      1,
+      0
+    ],
+    "target": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "maze_train_063",
+    "shortest_steps": 3,
+    "start": [
+      2,
+      2
+    ],
+    "target": [
+      5,
+      2
+    ]
+  },
+  {
+    "id": "maze_test_064",
+    "shortest_steps": 1,
+    "start": [
+      3,
+      0
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_065",
+    "shortest_steps": 14,
+    "start": [
+      5,
+      0
+    ],
+    "target": [
+      4,
+      3
+    ]
+  },
+  {
+    "id": "maze_test_066",
+    "shortest_steps": 9,
+    "start": [
+      0,
+      0
+    ],
+    "target": [
+      5,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_067",
+    "shortest_steps": 2,
+    "start": [
+      3,
+      0
+    ],
+    "target": [
+      1,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_068",
+    "shortest_steps": 6,
+    "start": [
+      5,
+      2
+    ],
+    "target": [
+      1,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_069",
+    "shortest_steps": 1,
+    "start": [
+      2,
+      5
+    ],
+    "target": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_070",
+    "shortest_steps": 7,
+    "start": [
+      0,
+      1
+    ],
+    "target": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_071",
+    "shortest_steps": 6,
+    "start": [
+      4,
+      0
+    ],
+    "target": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "maze_test_072",
+    "shortest_steps": 1,
+    "start": [
+      3,
+      4
+    ],
+    "target": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_073",
+    "shortest_steps": 1,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_074",
+    "shortest_steps": 9,
+    "start": [
+      0,
+      4
+    ],
+    "target": [
+      4,
+      1
+    ]
+  },
+  {
+    "id": "maze_test_075",
+    "shortest_steps": 7,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "maze_test_076",
+    "shortest_steps": 11,
+    "start": [
+      5,
+      4
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_077",
+    "shortest_steps": 8,
+    "start": [
+      1,
+      0
+    ],
+    "target": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": "maze_test_078",
+    "shortest_steps": 14,
+    "start": [
+      4,
+      2
+    ],
+    "target": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_079",
+    "shortest_steps": 1,
+    "start": [
+      2,
+      2
+    ],
+    "target": [
+      2,
+      1
+    ]
+  },
+  {
+    "id": "maze_test_080",
+    "shortest_steps": 10,
+    "start": [
+      0,
+      3
+    ],
+    "target": [
+      5,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_081",
+    "shortest_steps": 11,
+    "start": [
+      0,
+      2
+    ],
+    "target": [
+      5,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_082",
+    "shortest_steps": 1,
+    "start": [
+      3,
+      2
+    ],
+    "target": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "maze_test_083",
+    "shortest_steps": 6,
+    "start": [
+      2,
+      2
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_084",
+    "shortest_steps": 3,
+    "start": [
+      3,
+      4
+    ],
+    "target": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_085",
+    "shortest_steps": 7,
+    "start": [
+      5,
+      0
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_086",
+    "shortest_steps": 3,
+    "start": [
+      2,
+      2
+    ],
+    "target": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "maze_test_087",
+    "shortest_steps": 1,
+    "start": [
+      2,
+      4
+    ],
+    "target": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_088",
+    "shortest_steps": 1,
+    "start": [
+      3,
+      0
+    ],
+    "target": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_089",
+    "shortest_steps": 2,
+    "start": [
+      4,
+      4
+    ],
+    "target": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "maze_test_090",
+    "shortest_steps": 2,
+    "start": [
+      0,
+      4
+    ],
+    "target": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_091",
+    "shortest_steps": 8,
+    "start": [
+      1,
+      0
+    ],
+    "target": [
+      4,
+      3
+    ]
+  },
+  {
+    "id": "maze_test_092",
+    "shortest_steps": 1,
+    "start": [
+      4,
+      0
+    ],
+    "target": [
+      4,
+      1
+    ]
+  },
+  {
+    "id": "maze_test_093",
+    "shortest_steps": 3,
+    "start": [
+      1,
+      4
+    ],
+    "target": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "maze_test_094",
+    "shortest_steps": 1,
+    "start": [
+      2,
+      0
+    ],
+    "target": [
+      3,
+      0
+    ]
+  },
+  {
+    "id": "maze_test_095",
+    "shortest_steps": 5,
+    "start": [
+      4,
+      0
+    ],
+    "target": [
+      2,
+      3
+    ]
+  }
+]

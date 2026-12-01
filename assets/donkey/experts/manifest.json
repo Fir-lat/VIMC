@@ -1,0 +1,115 @@
+{
+  "environment": {
+    "id": "donkey-warren-whitelines-v3-20261103",
+    "protocol": "donkey-mc-sync-v3",
+    "simulator_sha256": "aface93e9525d6f4ee1ba1ea1f7a857c6a0afbba0858118d8ea0b3ed584d485e",
+    "renderer": "llvmpipe",
+    "render_threads": 8,
+    "vector_width": 128,
+    "physics_dt": 0.02,
+    "physics_substeps": 5,
+    "wheel_internal_substeps": 5,
+    "frame_size": [
+      1280,
+      720
+    ],
+    "max_steps": 1000,
+    "cte_limit_native": 3.857421875,
+    "road_definition": {
+      "rule": "white_inner_edges_mesh_uv",
+      "source_texture_sha256": "b35a2b87917d6a830f39d8cea03f9b90a936f6b791b78e6fd731b08e8c72677d",
+      "texture_size": [
+        1024,
+        1024
+      ],
+      "white_row_bands": [
+        [
+          94,
+          117
+        ],
+        [
+          908,
+          936
+        ]
+      ],
+      "uv_low": 0.11328125,
+      "uv_high": 0.884765625,
+      "mesh_width_native": 10.0,
+      "track_width_native": 7.71484375,
+      "cte_limit_native": 3.857421875,
+      "vehicle_reference": "rigidbody_center_xz",
+      "seam": "join adjacent closing cross sections; validate gap <= two sample spacings",
+      "progress_rule": "ordered_net_arc_from_finish_origin"
+    }
+  },
+  "reward": {
+    "name": "donkey",
+    "version": 2,
+    "cte_limit_native": 3.857421875,
+    "track_width_native": 7.71484375,
+    "speed_reference_native": 22.22222222222222,
+    "mc_target": "discounted_return",
+    "time_limit": "finite_horizon_zero_tail",
+    "decision_seconds": 0.1
+  },
+  "gamma": 0.99,
+  "source_count": 5,
+  "rows": 980,
+  "episodes": [
+    {
+      "episode_id": 0,
+      "context_episode_id": -5,
+      "steps": 195,
+      "source_arm": "donkey",
+      "source_episode": 1,
+      "environment_id": "donkey-warren-whitelines-v3-20261103",
+      "success": true,
+      "sha256": "459c3f6accf5d532fedd8e26c98f38f30fd9e539ae746352052e0a009a229293",
+      "file": "trajectories/expert/episode-000000/trajectory.npz"
+    },
+    {
+      "episode_id": 1,
+      "context_episode_id": -4,
+      "steps": 195,
+      "source_arm": "torcs",
+      "source_episode": 2,
+      "environment_id": "donkey-warren-whitelines-v3-20261103",
+      "success": true,
+      "sha256": "10487a58aa73021e27484d1e0ca130c5a42eb1f78df3b514c51cb837db0d8d9e",
+      "file": "trajectories/expert/episode-000001/trajectory.npz"
+    },
+    {
+      "episode_id": 2,
+      "context_episode_id": -3,
+      "steps": 196,
+      "source_arm": "carracing",
+      "source_episode": 3,
+      "environment_id": "donkey-warren-whitelines-v3-20261103",
+      "success": true,
+      "sha256": "15f7beb755108c5a054aa705c8b1b0ce4481d571d5bc38a64cf4093c6bd17893",
+      "file": "trajectories/expert/episode-000002/trajectory.npz"
+    },
+    {
+      "episode_id": 3,
+      "context_episode_id": -2,
+      "steps": 199,
+      "source_arm": "deepracer",
+      "source_episode": 4,
+      "environment_id": "donkey-warren-whitelines-v3-20261103",
+      "success": true,
+      "sha256": "2e2dc04ec5099034618c7522b5d1139161e596330d6d0db4008bcaf33e5882a8",
+      "file": "trajectories/expert/episode-000003/trajectory.npz"
+    },
+    {
+      "episode_id": 4,
+      "context_episode_id": -1,
+      "steps": 195,
+      "source_arm": "metadrive",
+      "source_episode": 5,
+      "environment_id": "donkey-warren-whitelines-v3-20261103",
+      "success": true,
+      "sha256": "0655075f14eb16b0160b92a7102da7f74b55ec5a9e9e0b3a4f687aa2c29488b9",
+      "file": "trajectories/expert/episode-000004/trajectory.npz"
+    }
+  ]
+}
