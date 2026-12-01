@@ -51,17 +51,24 @@ The paper reports the following held-out task metrics as mean ± sample standard
 
 ## Setup
 
-From the repository root, install the pinned Python environment and fetch the TabPFN checkpoint with Git LFS.
+From the repository root, install the pinned Python environment.
 
 ```sh
-git lfs install --local
-git lfs pull
 uv venv --python 3.11.8 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 source .venv/bin/activate
 ```
 
-The checkout includes the DINOv3 weights, fixed train/test instances, native environment code, and Donkey expert demonstrations. On Linux x86-64, the runner launches the bundled Donkey simulator. On Apple Silicon, keep the checkout under your home directory and run the one-time setup with Homebrew installed.
+Obtain the pretrained weights from their providers and place them in the checkout before training.
+
+| Model | Local path |
+| --- | --- |
+| DINOv3 ViT-S/16 | `assets/dinov3/model.safetensors` |
+| TabPFN-3.5 regressor | `assets/tabpfn/tabpfn-v3.5-20260909.safetensors` |
+
+The runner verifies the TabPFN checkpoint against SHA-256 `ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3`.
+
+The checkout includes fixed train/test instances, native environment code, and Donkey expert demonstrations. On Linux x86-64, the runner launches the bundled Donkey simulator. On Apple Silicon, keep the checkout under your home directory and run the one-time setup with Homebrew installed.
 
 ```sh
 ./scripts/setup-macos-donkey.sh
@@ -93,7 +100,7 @@ python scripts/check_smoke.py --output runs --seed 0
 
 ## Reference code and licenses
 
-The original VIMC implementation uses the [MIT license](LICENSE). The bundled environments and pretrained weights retain their respective licenses.
+The original VIMC implementation uses the [MIT license](LICENSE). The bundled environments and separately obtained model weights retain their respective licenses.
 
 - Environment licenses cover [MiniGrid](minigrid/LICENSE), [Jumanji](jumanji/LICENSE), and [Donkey simulator](assets/donkey/SDSANDBOX-LICENSE.txt).
 - Model licenses cover [DINOv3](assets/dinov3/LICENSE.md) and [TabPFN-3.5](assets/tabpfn/LICENSE.txt).

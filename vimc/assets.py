@@ -1,4 +1,4 @@
-"""Verify the local Git LFS checkpoint before passing it to a learner."""
+"""Verify the locally supplied checkpoint before passing it to a learner."""
 
 from .identity import sha256
 from functools import lru_cache
@@ -29,6 +29,6 @@ def model_path() -> Path:
     target = ROOT / "assets/tabpfn/tabpfn-v3.5-20260909.safetensors"
     if not target.is_file() or asset_digest(target) != WEIGHT_SHA:
         raise ValueError(
-            "Missing or invalid TabPFN checkpoint. Run git lfs pull in this checkout."
+            f"Missing or invalid TabPFN checkpoint at {target}. See Setup in README.md."
         )
     return target

@@ -5,3 +5,6 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .ruff_cache/
+/assets/dinov3/*.safetensors
+/assets/tabpfn/*.safetensors
+/assets/tabpfn/weights.*
