@@ -98,6 +98,22 @@ python -m vimc --env all --method all --profile smoke --seed 0 --output runs
 python scripts/check_smoke.py --output runs --seed 0
 ```
 
+## Citation
+
+If you find **VIMC** useful or relevant to your research, please kindly cite our paper:
+
+```
+@misc{li2026visualincontextreinforcementlearning,
+      title={Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors}, 
+      author={Heng-Zhuang Li and Zhen Xu and Hao-Run Cai and Si-Yang Liu and Jun-Peng Jiang and Han-Jia Ye},
+      year={2026},
+      eprint={2612.01153},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.01153}, 
+}
+```
+
 ## Reference code and licenses
 
 The original VIMC implementation uses the [MIT license](LICENSE). The bundled environments and separately obtained model weights retain their respective licenses.
