@@ -1,4 +1,3 @@
-from .group_per import STRATEGY
 import gc
 from contextlib import nullcontext
 from functools import lru_cache
@@ -7,6 +6,8 @@ from pathlib import Path
 from stat import S_ISREG
 import time
 import numpy as np
+
+from . import VIMC_PRO
 
 
 @lru_cache(maxsize=1)
@@ -36,7 +37,7 @@ class Predictor:
             self.kind != "tabpfn"
             or not self.cfg.get(
                 "reuse_frozen_weights",
-                self.cfg.get("context_strategy") == STRATEGY,
+                self.cfg.get("algorithm") == VIMC_PRO,
             )
             or _stateless_regressor_types() is None
         ):
@@ -82,7 +83,7 @@ class Predictor:
         if (
             self.kind == "tabpfn"
             and self._weights is None
-            and (had_model or self.cfg.get("context_strategy") != STRATEGY)
+            and (had_model or self.cfg.get("algorithm") != VIMC_PRO)
         ):
             import torch
 

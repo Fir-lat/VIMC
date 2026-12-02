@@ -15,7 +15,7 @@ from weakref import WeakKeyDictionary
 import numpy as np
 
 
-_active = ContextVar("group_per_numeric_preprocessing", default=None)
+_active = ContextVar("vimc_numeric_preprocessing", default=None)
 _install_lock = threading.Lock()
 _original_clean = _original_ordinal = None
 

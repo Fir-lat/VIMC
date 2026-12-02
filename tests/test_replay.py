@@ -1,10 +1,38 @@
+import json
 import unittest
 
 import numpy as np
 
-from vimc.algorithms.group_per import CoverageError, ReplayGroups, probabilities, quota
-from vimc.algorithms.query_plan import lane_predictions
+from vimc.algorithms import make_agent
 from vimc.algorithms.knn_td import KNNTDAgent
+from vimc.algorithms.query_plan import lane_predictions
+from vimc.algorithms.vimc_pro import CoverageError, ReplayGroups, probabilities, quota
+from vimc.config import ENVIRONMENTS, METHODS, read_config
+from vimc.envs.jumanji import GAME_FLAGS
+from vimc.identity import ROOT
+
+
+class MethodNameTests(unittest.TestCase):
+    def test_published_names_and_context_options(self):
+        for method in ("VIMC", "VIMC-Pro"):
+            self.assertEqual(METHODS[method], method)
+            curated = method == "VIMC-Pro"
+            for env in ENVIRONMENTS:
+                with self.subTest(method=method, env=env):
+                    if env == "donkey":
+                        path = ROOT / "configs/donkey" / f"{method}.json"
+                        options = json.loads(path.read_text())
+                        self.assertEqual(options["algorithm"], method)
+                        self.assertNotIn("strategy", options)
+                    else:
+                        game = GAME_FLAGS.get(env, env)
+                        path = ROOT / "configs" / f"{game}.json"
+                        options = json.loads(path.read_text())["algorithms"][method]
+                        cfg = read_config(path, method)
+                        self.assertEqual(cfg["algorithm"], method)
+                        self.assertEqual(make_agent(cfg).groups is not None, curated)
+                        self.assertNotIn("context_strategy", options)
+                    self.assertEqual("context_curation" in options, curated)
 
 
 class ReplayTests(unittest.TestCase):
@@ -15,7 +43,7 @@ class ReplayTests(unittest.TestCase):
                 budget=4,
                 features=2,
                 actions=2,
-                group_per=dict(fit_capacity=2, overflow_policy=overflow),
+                context_curation=dict(fit_capacity=2, overflow_policy=overflow),
                 group_adapter=dict(
                     version="1",
                     representation="visual",

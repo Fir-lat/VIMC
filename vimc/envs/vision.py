@@ -4,6 +4,8 @@ import time
 import hashlib
 import numpy as np
 
+from ..algorithms import VIMC_PRO
+
 
 class DinoVision:
     def __init__(self, path, device="cuda", cache_size=0):
@@ -26,7 +28,7 @@ class DinoVision:
     def from_config(cls, cfg):
         size = cfg.get(
             "vision_cache_size",
-            256 if cfg.get("context_strategy") == "group_per_mc_v1" else 0,
+            256 if cfg.get("algorithm") == VIMC_PRO else 0,
         )
         return cls(cfg["vision_path"], cfg["device"], cache_size=size)
 

@@ -26,7 +26,7 @@
 
 ## TL;DR
 
-**VIMC** learns which action to take from a table of past experience. Each row pairs a visual observation and an action with the return that followed. **VIMC-Pro** chooses which rows to show the regressor when the history grows larger than its context window.
+**Visual In-Context Monte Carlo (VIMC)** learns which action to take from a table of past experience. Each row pairs a visual observation and an action with the return that followed. **VIMC-Pro** chooses which rows to show the regressor when the history grows larger than its context window.
 
 ## Abstract
 

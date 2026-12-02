@@ -7,7 +7,7 @@
   "total_training_episodes": 1000,
   "initial_context_rows": 980,
   "admission_rule": "all",
-  "strategy": "pinned_fifo",
+  "algorithm": "VIMC",
   "budget": 32768,
   "gamma": 0.99,
   "max_steps": 1000,
@@ -197,7 +197,7 @@
   "admission_strict": false,
   "admission_reference": "all complete trajectories; no admission filtering",
   "round_admission_order": "increasing global episode id",
-  "algorithm": "actual complete-trajectory MC return regression; gamma .99; no bootstrap",
+  "regression_target": "Discounted Monte Carlo return over the complete trajectory without bootstrapping",
   "tabpfn_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
   "vision_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
   "eviction": {
@@ -266,6 +266,5 @@
     "exploration_round_offset": 0
   },
   "training_seed_stride": 100000,
-  "method_id": "VIMC",
   "fast_numeric_preprocessing": true
 }

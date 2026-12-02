@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import numpy as np
 import torch
+from ..algorithms import VIMC, VIMC_PRO
 from ..algorithms.base import returns_to_go
 from .environment_contract import verify_config
 from .rewards import reward_spec
@@ -84,8 +85,8 @@ def load_experts(cfg):
         raise ValueError("Expert rows missing")
     if cfg.get("profile") == "smoke" and cfg["algorithm"] in (
         "icr_nd",
-        "VIMC",
-        "VIMC-Pro",
+        VIMC,
+        VIMC_PRO,
     ):
         return [{key: value[-2:] for key, value in t.items()} for t in result]
     return result

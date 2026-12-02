@@ -1,6 +1,6 @@
 from .envs.jumanji import GAME_FLAGS
-from .algorithms import REGISTRY
-from .algorithms.group_per import STRATEGY
+from .algorithms import REGISTRY, VIMC_PRO
+from .algorithms.vimc_pro import PREDICTION_SOURCE, resolve_curation_options
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -19,7 +19,7 @@ def read_config(
 ) -> dict:
     """Resolve a method against the common game settings and validate its dimensions."""
     cfg = json.loads(Path(path).read_text())
-    name = algorithm or cfg.get("algorithm", "VIMC-Pro")
+    name = algorithm or cfg.get("algorithm", VIMC_PRO)
     if name not in ALGORITHMS:
         raise ValueError(f"Unknown algorithm {name}; choose from {ALGORITHMS}")
     result = deepcopy(cfg["common"])
@@ -37,16 +37,14 @@ def read_config(
         if result.get(key):
             value = Path(result[key]).expanduser()
             result[key] = str(value if value.is_absolute() else REPO / value)
-    if result.get("context_strategy") == STRATEGY:
-        configure_group_per(result)
+    if name == VIMC_PRO:
+        configure_vimc_pro(result)
     preprocessing_defaults(result)
     validate_config(result)
     return result
 
 
-def configure_group_per(cfg):
-    from .algorithms.group_per import PREDICTION_SOURCE, resolve, STRATEGY
-
+def configure_vimc_pro(cfg):
     adapter = dict(cfg.get("group_adapter") or {})
     if cfg["env"] in ("minigrid", "jumanji") and cfg["features"] == 385:
         native = dict(
@@ -62,10 +60,9 @@ def configure_group_per(cfg):
         adapter.update(native)
     elif not adapter:
         raise ValueError("No declared visual grouping adapter for this observation")
-    cfg["context_strategy"] = STRATEGY
     adapter.setdefault("prediction_source", PREDICTION_SOURCE)
     cfg["group_adapter"] = adapter
-    cfg["group_per"] = resolve(cfg)
+    cfg["context_curation"] = resolve_curation_options(cfg)
     for option in ("reuse_frozen_weights",):
         if not isinstance(cfg.setdefault(option, True), bool):
             raise ValueError(f"{option} must be a boolean")
@@ -74,7 +71,7 @@ def configure_group_per(cfg):
 
 def preprocessing_defaults(cfg: dict) -> None:
     enabled = cfg.setdefault(
-        "fast_numeric_preprocessing", cfg.get("context_strategy") == STRATEGY
+        "fast_numeric_preprocessing", cfg.get("algorithm") == VIMC_PRO
     )
     if type(enabled) is not bool:
         raise ValueError("fast_numeric_preprocessing must be boolean")
@@ -105,10 +102,8 @@ def validate_config(cfg: dict) -> None:
         )
     if not 0 <= cfg["gamma"] <= 1:
         raise ValueError("Invalid gamma")
-    if cfg.get("context_strategy") == STRATEGY:
-        from .algorithms.group_per import resolve
-
-        resolve(cfg)
+    if cfg["algorithm"] == VIMC_PRO or "context_curation" in cfg:
+        resolve_curation_options(cfg)
     if cfg.get("budget", 1) <= 0:
         raise ValueError("Invalid context budget")
     if (

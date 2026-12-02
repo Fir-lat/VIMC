@@ -1,4 +1,4 @@
-"""Coverage-first MC replay. Group IDs and representatives survive individual FIFO evictions."""
+"""VIMC-Pro prioritized context curation for Monte Carlo returns."""
 
 from collections import Counter, deque
 from copy import copy
@@ -8,8 +8,8 @@ from typing import NamedTuple, Optional
 
 import numpy as np
 
+from . import VIMC_PRO
 
-STRATEGY = "group_per_mc_v1"
 PREDICTION_SOURCE = "action_time"
 DEFAULTS = dict(
     overflow_policy="keep",
@@ -27,33 +27,37 @@ DEFAULTS = dict(
 MODES = ("uniform_raw", "mean_label", "alternate_sides_raw", "nearest_mean_cycle_raw")
 
 
-def resolve(cfg):
-    if cfg["algorithm"] != "VIMC-Pro":
-        raise ValueError("group_per_mc_v1 requires VIMC-Pro")
-    supplied = dict(cfg.get("group_per", {}))
+def resolve_curation_options(cfg):
+    if cfg["algorithm"] != VIMC_PRO:
+        raise ValueError("Prioritized context curation requires VIMC-Pro")
+    if "context_strategy" in cfg:
+        raise ValueError("Configure VIMC-Pro with context_curation options")
+    supplied = dict(cfg.get("context_curation", {}))
     if set(supplied) - DEFAULTS.keys():
         raise ValueError(
-            f"Unknown group_per options: {set(supplied) - DEFAULTS.keys()}"
+            f"Unknown context_curation options: {set(supplied) - DEFAULTS.keys()}"
         )
     p = {**DEFAULTS, **supplied}
     if type(p["max_guaranteed_groups"]) is not int or p["max_guaranteed_groups"] < 0:
-        raise ValueError("Expected nonnegative integer group_per.max_guaranteed_groups")
+        raise ValueError(
+            "context_curation.max_guaranteed_groups must be a nonnegative integer"
+        )
     for key in ("fit_capacity", "time_bin_width", "selection_seed"):
         if type(p[key]) is not int or p[key] < (0 if key == "selection_seed" else 1):
-            raise ValueError(f"Invalid group_per.{key}")
+            raise ValueError(f"Invalid context_curation.{key}")
     if type(cfg["budget"]) is not int or not 0 < p["fit_capacity"] <= cfg["budget"]:
         raise ValueError("Expected 0 < fit_capacity <= budget")
     if not 0 <= p["extra_keep_fraction"] <= 1 or not -1 <= p["cosine_threshold"] <= 1:
-        raise ValueError("Invalid group_per fraction or cosine threshold")
+        raise ValueError("Invalid VIMC-Pro retention fraction or cosine threshold")
     if (
         p["similarity_mode"] not in ("hard_time_bin", "continuous_time_cosine")
         or p["within_group"] not in MODES
     ):
-        raise ValueError("Unknown group_per selection or similarity mode")
+        raise ValueError("Unknown VIMC-Pro selection or similarity mode")
     if p["overflow_policy"] not in ("keep", "stop", "fifo_until_covered"):
         raise ValueError("Unknown VIMC-Pro overflow policy")
     if p["priority_rule"] != "mean_compressed_bias":
-        raise ValueError("Unknown group_per priority rule")
+        raise ValueError("Unknown VIMC-Pro priority rule")
     a = cfg.get("group_adapter")
     if (
         not a
@@ -210,7 +214,7 @@ class ReplayGroups:
     """
 
     def __init__(self, cfg):
-        self.params = resolve(cfg)
+        self.params = resolve_curation_options(cfg)
         self.capacity = cfg["budget"]
         self.dim = cfg["features"]
         self.actions = cfg["actions"]
@@ -276,7 +280,7 @@ class ReplayGroups:
             or np.isinf(predictions).any()
         ):
             raise ValueError(
-                "Invalid group_per trajectory dimensions, actions, clock or finite values"
+                "Invalid VIMC-Pro trajectory dimensions, actions, clock or finite values"
             )
         if self.clock == "remaining":
             total = np.asarray(total)

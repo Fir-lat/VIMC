@@ -6,9 +6,8 @@ import numpy as np
 from .identity import portable, package_hashes
 from .envs import VisualEnvironment
 from .assets import asset_digest
-from .algorithms import make_agent
-from .algorithms.group_per import STRATEGY
-from .config import configure_group_per, WEIGHTED_METHODS
+from .algorithms import VIMC, VIMC_PRO, make_agent
+from .config import configure_vimc_pro, WEIGHTED_METHODS
 from .data import load_dataset, level_schedule, probe_schedule, sha256
 from .storage import (
     Checkpoints,
@@ -52,7 +51,7 @@ def collect(
         if not np.isfinite(reward) or not np.isfinite(next_state).all():
             raise ValueError("Nonfinite environment transition")
         if training:
-            if env.cfg.get("context_strategy") == STRATEGY:
+            if env.cfg.get("algorithm") == VIMC_PRO:
                 if env.cfg["group_adapter"]["clock"] == "remaining":
                     row.update(decision_clock=horizon - k, decision_total=horizon)
                 else:
@@ -262,7 +261,7 @@ def _collect_or_resume(root, digest, episode, env, agent, level, cfg):
             trajectory_sha256=checksum,
             rng=rng_state(),
         )
-        if cfg["algorithm"] in ("VIMC", "VIMC-Pro") or cfg.get(
+        if cfg["algorithm"] in (VIMC, VIMC_PRO) or cfg.get(
             "lightweight_context_pending"
         ):
             pending["exploration_rng"] = agent.rng.bit_generator.state
@@ -296,7 +295,7 @@ def _update_episode(
         update["environment_seconds"] = dict(env.timings)
         update["vision_profile"] = dict(env.vision.profile)
         update["native_cache"] = dict(hits=env.cache_hits, misses=env.cache_misses)
-    if cfg.get("context_strategy") == STRATEGY:
+    if cfg["algorithm"] == VIMC_PRO:
         # Keep per-group tables out of the cumulative checkpoint history.
         details = root / "group_audits" / f"{episode:06d}.json"
         save_json(details, update, compact=True)
@@ -328,8 +327,8 @@ class EpisodeCheckpoints:
         self.store = store
         self.agent = agent
         self.incremental = type(agent) is ContextAgent and cfg["algorithm"] in (
-            "VIMC",
-            "VIMC-Pro",
+            VIMC,
+            VIMC_PRO,
         )
         self.base = None
         self.updates = []
@@ -385,9 +384,9 @@ def run(
     fingerprint_record=None,
 ):
     """Train or resume one discrete experiment and return its final evaluation receipt."""
-    if cfg.get("context_strategy") == STRATEGY:
+    if cfg["algorithm"] == VIMC_PRO:
         # Programmatic callers must fingerprint the same resolved contract as the CLI.
-        cfg = configure_group_per(dict(cfg))
+        cfg = configure_vimc_pro(dict(cfg))
     if env_factory is None:
         if cfg["env"] == "jumanji":
             from .envs.jumanji import JumanjiVisual

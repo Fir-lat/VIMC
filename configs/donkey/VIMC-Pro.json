@@ -7,7 +7,7 @@
   "total_training_episodes": 1000,
   "initial_context_rows": 980,
   "admission_rule": "all",
-  "strategy": "group_per_mc_v1",
+  "algorithm": "VIMC-Pro",
   "budget": 131072,
   "gamma": 0.99,
   "max_steps": 1000,
@@ -197,7 +197,7 @@
   "admission_strict": false,
   "admission_reference": "all complete trajectories; no admission filtering",
   "round_admission_order": "increasing global episode id",
-  "algorithm": "actual complete-trajectory MC return regression; gamma .99; no bootstrap",
+  "regression_target": "Discounted Monte Carlo return over the complete trajectory without bootstrapping",
   "tabpfn_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
   "vision_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
   "eviction": {
@@ -267,7 +267,7 @@
   },
   "training_seed_stride": 100000,
   "within_group": "nearest_mean_cycle_raw",
-  "group_per": {
+  "context_curation": {
     "within_group": "nearest_mean_cycle_raw",
     "fit_capacity": 32768,
     "extra_keep_fraction": 0.5,
@@ -290,6 +290,5 @@
     "clock": "remaining",
     "prediction_source": "action_time"
   },
-  "method_id": "VIMC-Pro",
   "fast_numeric_preprocessing": true
 }

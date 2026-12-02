@@ -1,4 +1,4 @@
-from ..algorithms.group_per import STRATEGY
+from ..algorithms import VIMC, VIMC_PRO
 from ..algorithms.query_plan import lane_predictions
 from pathlib import Path
 from dataclasses import dataclass
@@ -65,7 +65,7 @@ class Campaign:
         verify_config(cfg)
         if (
             cfg["admission_rule"] != "all"
-            or cfg["strategy"] not in (STRATEGY, "pinned_fifo")
+            or cfg["algorithm"] not in (VIMC, VIMC_PRO)
             or cfg["arm"] != "donkey"
         ):
             raise ValueError("Context method is inconsistent")
@@ -111,16 +111,15 @@ class Campaign:
             for rng, state in zip(self.rngs, self.state["rng_states"]):
                 rng.bit_generator.state = state
         if restored is None and cfg.get("warm_start"):
-            expert, receipt = initialize_context(dict(cfg, strategy="fifo"))
+            expert, receipt = initialize_context(cfg)
             self.context = (
-                PinnedContext if cfg["strategy"] == STRATEGY else PinnedFifoContext
+                PinnedContext if cfg["algorithm"] == VIMC_PRO else PinnedFifoContext
             )(cfg, expert)
             self.state.update(
                 context_version=1, archive_next_id=len(self.context), warm_start=receipt
             )
         model = MCRegressor(
             dict(
-                method="tabpfn35",
                 model_path=str(args.model_path),
                 n_estimators=cfg["tabpfn"]["n_estimators"],
                 device=cfg["device"],

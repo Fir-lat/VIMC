@@ -40,8 +40,7 @@
       "epsilon_min": 0.1,
       "n_estimators": 8,
       "admission_rule": "all",
-      "context_strategy": "group_per_mc_v1",
-      "group_per": {
+      "context_curation": {
         "within_group": "alternate_sides_raw",
         "fit_capacity": 8192,
         "max_guaranteed_groups": 6144,
@@ -63,7 +62,6 @@
       "reuse_frozen_weights": true,
       "lightweight_context_pending": true,
       "admission_rule": "all",
-      "context_strategy": "fifo",
       "fast_numeric_preprocessing": true
     },
     "icr_nd": {

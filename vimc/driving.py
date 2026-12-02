@@ -12,6 +12,14 @@ from .assets import ROOT
 def run_driving(method, seed, profile, device, output):
     from .config import METHODS, preprocessing_defaults
 
+    key = METHODS[method]
+    shared = REGISTRY[key].driving_campaign
+    path = ROOT / "configs/donkey" / f"{key}.json"
+    cfg = json.loads(path.read_text())
+    if cfg["algorithm"] != key:
+        raise ValueError(
+            f"{path.name} declares an unexpected algorithm: {cfg['algorithm']!r}"
+        )
     if platform.system() == "Darwin" and not (output / "DONE.json").exists():
         instance = os.environ.get("VIMC_LIMA_INSTANCE", "vimc-warren")
         subprocess.run(
@@ -26,9 +34,6 @@ def run_driving(method, seed, profile, device, output):
             ],
             check=True,
         )
-    key = METHODS[method]
-    shared = REGISTRY[key].driving_campaign
-    cfg = json.loads((ROOT / "configs/donkey" / f"{key}.json").read_text())
     preprocessing_defaults(cfg)
     cfg.update(seed=seed, device=device, method=method, profile=profile)
     expert = cfg["warm_start" if shared else "expert"]
@@ -57,7 +62,6 @@ def run_driving(method, seed, profile, device, output):
     if shared:
         from .donkey.trainer import Campaign
 
-        cfg["algorithm"] = method
         cfg["tabpfn"].update(random_state=seed, device=device)
         cfg["reset"]["seeds"] = [
             seed * 100000 + i for i in range(cfg["total_training_episodes"])

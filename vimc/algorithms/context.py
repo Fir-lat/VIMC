@@ -3,7 +3,8 @@ import time
 import numpy as np
 from .base import Agent, returns_to_go, q_features, q_queries
 from .predictors import Predictor
-from .group_per import PREDICTION_SOURCE, ReplayGroups, STRATEGY
+from . import VIMC_PRO
+from .vimc_pro import PREDICTION_SOURCE, ReplayGroups
 
 
 def nd_keep_indices(x, remove):
@@ -59,9 +60,7 @@ class ContextAgent(Agent):
         self.x = self.y = None
         self.episodes = self.rows_seen = self.evictions = self.updates = 0
         self.last_audit = {}
-        self.groups = (
-            ReplayGroups(cfg) if cfg.get("context_strategy") == STRATEGY else None
-        )
+        self.groups = ReplayGroups(cfg) if self.name == VIMC_PRO else None
         self._raw_buffer = None
         self._raw_end = 0
 

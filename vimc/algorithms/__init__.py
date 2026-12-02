@@ -3,6 +3,9 @@
 from dataclasses import dataclass
 from importlib import import_module
 
+VIMC = "VIMC"
+VIMC_PRO = "VIMC-Pro"
+
 
 @dataclass(frozen=True)
 class Method:
@@ -13,8 +16,8 @@ class Method:
 
 
 REGISTRY = {
-    "VIMC": Method("VIMC", "context.ContextAgent", True, True),
-    "VIMC-Pro": Method("VIMC-Pro", "context.ContextAgent", True, True),
+    VIMC: Method(VIMC, "context.ContextAgent", True, True),
+    VIMC_PRO: Method(VIMC_PRO, "context.ContextAgent", True, True),
     "icr_nd": Method("ICR-RL", "context.ContextAgent", True),
     "knn_td": Method("KNN-TD", "knn_td.KNNTDAgent"),
     "extratrees_mc": Method("ExtraTrees-MC", "context.ContextAgent"),

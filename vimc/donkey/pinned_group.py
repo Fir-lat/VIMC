@@ -5,7 +5,7 @@ from .policy_core import STATE_DIM, N_ACTIONS
 import json
 import pickle
 import numpy as np
-from ..algorithms.group_per import ReplayGroups
+from ..algorithms.vimc_pro import ReplayGroups
 from .mc_core import MCContext
 from .storage import Store, atomic, digest, save_json
 
@@ -18,16 +18,16 @@ class PinnedContext:
         if self.pinned != cfg["initial_context_rows"] or self.pinned >= cfg["budget"]:
             raise ValueError("Expert rows differ from the configured context capacity")
         opts = dict(
-            cfg["group_per"],
-            fit_capacity=cfg["group_per"]["fit_capacity"] - self.pinned,
+            cfg["context_curation"],
+            fit_capacity=cfg["context_curation"]["fit_capacity"] - self.pinned,
         )
         self.groups = ReplayGroups(
             dict(
-                algorithm="VIMC-Pro",
+                algorithm=cfg["algorithm"],
                 budget=cfg["budget"] - self.pinned,
                 features=STATE_DIM,
                 actions=N_ACTIONS,
-                group_per=opts,
+                context_curation=opts,
                 group_adapter=cfg["group_adapter"],
             )
         )
@@ -192,7 +192,7 @@ class PinnedFifoContext:
             total_bank_rows=len(self),
             online_rows=len(self.online),
             prediction_source="action_time",
-            selection_mode="pinned_fifo",
+            selection_mode="fifo",
         )
 
     def commit_selection(self, episode):
