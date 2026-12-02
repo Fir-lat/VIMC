@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102531">
+  <title>VIMC · Visual In-Context Reinforcement Learning</title>
+  <meta name="description" content="VIMC adapts to visual tasks by updating the context of a frozen regressor. Explore VIMC and VIMC-Pro, seven visual environments, and the paper’s results.">
+  <link rel="canonical" href="https://fir-lat.github.io/VIMC/">
+  <meta property="og:url" content="https://fir-lat.github.io/VIMC/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VIMC · Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors">
+  <meta property="og:description" content="Watch VIMC drive the Warren circuit and follow the animated method from action queries to a new context.">
+  <meta property="og:image" content="https://fir-lat.github.io/VIMC/assets/warren.webp">
+  <meta property="og:image:alt" content="The front-camera view as VIMC approaches a bend on the Donkey Warren circuit">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/type/stix-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/warren.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./method.css">
+  <script defer src="./paper-data.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./method.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 36 36">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 12 15-8 15 8-15 8z"/><path d="m3 18 15 8 15-8M3 24l15 8 15-8"/>
+    </g>
+  </symbol>
+  <symbol id="document" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v5h4M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7.5 7-5 5 5 5M16.5 7l5 5-5 5M14.5 4l-5 16"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="12" rx="1.8"/><path d="M15.5 8V4H4v12h4"/></symbol>
+  <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="wide mast-inner">
+    <a class="brand" href="#top" aria-label="VIMC project home"><svg aria-hidden="true"><use href="#mark"/></svg>VIMC</a>
+    <nav class="desktop-nav" aria-label="Page sections">
+      <a href="#method">Method</a><a href="#overview">Overview</a><a href="#episodes">Episodes</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    </nav>
+    <details class="mobile-nav">
+      <summary><span>Menu</span><svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg></summary>
+      <nav aria-label="Mobile page sections">
+        <a href="#method">Method</a><a href="#overview">Overview</a><a href="#episodes">Episodes</a><a href="#results">Results</a><a href="#citation">Citation</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section id="top" class="hero" aria-labelledby="paper-title">
+    <div class="hero-cinema">
+      <div class="hero-media">
+        <video id="drive-video" muted playsinline loop preload="metadata" poster="./assets/warren.webp" width="1152" height="648" aria-label="VIMC driving a held-out lap on the Donkey Warren circuit">
+          <source src="./assets/warren.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="wide hero-stage">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker">Visual In-Context Monte Carlo</p>
+          <h1 id="paper-title"><span class="paper-name">VIMC</span><span class="paper-title">Visual In-Context Reinforcement Learning with <em>General-Purpose Pretrained Regressors</em></span></h1>
+          <ul class="authors" aria-label="Paper authors">
+            <li>Heng-Zhuang Li</li><li>Zhen Xu</li><li>Hao-Run Cai</li><li>Si-Yang Liu</li><li>Jun-Peng Jiang</li><li>Han-Jia Ye</li>
+          </ul>
+          <p class="affiliation">Nanjing University</p>
+          <div class="hero-actions">
+            <a id="watch-method" class="button paper-button" href="#method"><span class="play-symbol" aria-hidden="true"></span>Watch the method</a>
+            <a class="button code-button" href="https://arxiv.org/abs/2612.01153"><svg class="icon" aria-hidden="true"><use href="#document"/></svg>Read the paper</a>
+            <a class="button code-button" href="https://github.com/Fir-lat/VIMC"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-overlay" aria-hidden="true">
+        <svg id="course-map" viewBox="0 0 116 72" aria-hidden="true"><path class="course-shadow"/><path class="course-line"/><path class="course-progress"/><circle r="3.2" class="course-car"/></svg>
+        <span>Warren circuit</span><small id="drive-action">Drive forward</small>
+      </div>
+    </div>
+    <div class="transport">
+      <div class="wide transport-inner">
+        <button id="drive-toggle" class="round-control enhanced" type="button" aria-controls="drive-video" aria-label="Play driving replay" title="Play driving replay"><span class="play-symbol" aria-hidden="true"></span></button>
+        <div class="reel-caption"><strong>Donkey <span>/</span> Warren</strong><span>Simulator · Held-out episode 15</span></div>
+        <div class="seek-field enhanced">
+          <label class="sr-only" for="drive-seek">Seek to a driving decision</label>
+          <input type="range" min="0" max="191" value="69" id="drive-seek">
+        </div>
+        <div class="step-counter enhanced"><span>Step</span> <output id="drive-step" for="drive-seek" aria-live="off">069</output><span> / 191</span></div>
+        <noscript><a class="text-link" href="./assets/warren.mp4">Play the lap</a></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="paper-section method" aria-labelledby="method-title">
+    <div class="wrap">
+      <p class="eyebrow section-label">Method</p>
+      <div class="intro-split method-intro">
+        <h2 id="method-title">How VIMC updates <em>its context.</em></h2>
+        <p class="reading-copy">A visual observation produces one query per possible action. Follow a recorded Maze decision through the frozen regressor, then see how a completed episode changes the table it reads next.</p>
+      </div>
+      <figure id="method-film" class="method-film" aria-label="Animated walkthrough of the VIMC and VIMC-Pro method diagram">
+        <div class="film-js">
+          <div class="film-navigation">
+            <div class="film-chapter"><span>VIMC</span> Visual In-Context Monte Carlo</div>
+            <div class="film-chapter chapter-pro"><span>VIMC-Pro</span> Prioritized context curation</div>
+            <div class="film-stops" role="tablist" aria-label="Method stages">
+              <button id="stage-encode" role="tab" aria-selected="true" aria-controls="film-panel" type="button">Encode</button>
+              <button id="stage-score" role="tab" aria-selected="false" aria-controls="film-panel" type="button" tabindex="-1">Score</button>
+              <button id="stage-label" role="tab" aria-selected="false" aria-controls="film-panel" type="button" tabindex="-1">Label</button>
+              <button id="stage-retain" role="tab" aria-selected="false" aria-controls="film-panel" type="button" tabindex="-1">Retain</button>
+              <button id="stage-group" role="tab" aria-selected="false" aria-controls="film-panel" type="button" tabindex="-1">Group</button>
+              <button id="stage-allocate" role="tab" aria-selected="false" aria-controls="film-panel" type="button" tabindex="-1">Allocate</button>
+              <button id="stage-balance" role="tab" aria-selected="false" aria-controls="film-panel" type="button" tabindex="-1">Balance</button>
+            </div>
+          </div>
+          <div role="tabpanel" id="film-panel" aria-labelledby="stage-encode">
+            <div class="film-paper">
+              <div class="scene-byline"><span id="film-source">Maze · episode 874</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M3.4 7l17.2 10M3.4 17 20.6 7M9.5 4.5l2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2M4.5 10l3-1-.5-3M19.5 14l-3 1 .5 3M4.5 14l3 1-.5 3M19.5 10l-3-1 .5-3"/></svg>Fixed model weights</span></div>
+              <svg id="method-canvas" viewBox="0 0 880 245" role="img" aria-labelledby="scene-title scene-description"></svg>
+            </div>
+          <div class="film-controls">
+            <button id="film-play" type="button" aria-controls="film-panel"><span class="transport-glyph" aria-hidden="true"></span><span id="film-play-label">Play</span></button>
+            <label class="sr-only" for="film-seek">Scrub through the method animation</label><input id="film-seek" type="range" min="0" max="1000" step="1" value="0">
+            <output id="film-time" for="film-seek" aria-live="off">0:00</output>
+            <div class="film-step-buttons"><button id="film-back" type="button" aria-label="Previous method stage">Previous</button><button id="film-next" type="button" aria-label="Next method stage">Next</button></div>
+          </div>
+            <div class="film-description">
+              <div><h3 id="film-heading">Encode the observation</h3><p id="film-copy"></p></div>
+              <p id="film-formula" class="film-formula"></p>
+            </div>
+          </div>
+          <span class="sr-only" role="status" id="film-status"></span>
+        </div>
+        <noscript><div class="method-fallback"><img src="./assets/method.png" width="1800" height="600" alt="The VIMC action and return loop, followed by VIMC-Pro grouping, quota allocation and balanced row selection."><p>DINOv3 encodes each observation. With the current context fixed, TabPFN-3.5 estimates the return for each candidate action. After the episode, a reverse pass through the rewards gives each executed action its Monte Carlo return. VIMC keeps the newest labeled rows. VIMC-Pro groups a larger store by action, time bin and visual similarity, gives extra slots to groups with persistent prediction bias, and samples both sides of their mean return. Those rows become the context for the next episode.</p></div></noscript>
+        <figcaption class="film-evidence">The observations, actions, returns and action scores come from Maze episode 874. The VIMC-Pro walkthrough applies the paper’s selector to eleven of these decisions with a five-slot illustrative budget.</figcaption>
+      </figure>
+      <details class="paper-diagram source-diagram">
+        <summary><span class="disclosure-plus" aria-hidden="true"></span>See the original method diagram</summary>
+        <figure><a href="./assets/method.png" aria-label="Open the full-resolution method diagram"><img src="./assets/method.png" width="1800" height="600" loading="lazy" alt="The paper’s main diagram. Frozen DINOv3 and TabPFN score candidate actions. Monte Carlo experience feeds either a FIFO context or the Group, Allocate and Balance stages of VIMC-Pro."></a></figure>
+      </details>
+      <details class="paper-diagram inspect-details" id="decision-inspector">
+        <summary><span class="disclosure-plus" aria-hidden="true"></span>Inspect all 23 Maze decisions</summary>
+      <figure class="decision-outer" aria-labelledby="decision-heading">
+        <div class="decision-figure">
+        <div class="decision-pane">
+          <div class="visual-tag"><span class="frame-icon" aria-hidden="true"></span>Agent observation</div>
+          <div class="board-stage"><div class="board-mount"><img id="decision-frame" src="./assets/decisions/00004.png" alt="Maze observation before the selected action. The green square is the agent and the red square is the goal." width="256" height="256"></div></div>
+          <div class="decision-transport enhanced">
+            <label for="decision-seek">Decision <output id="decision-step" for="decision-seek">20</output><span> / 23</span></label>
+            <input id="decision-seek" type="range" min="1" max="23" value="20" aria-label="Inspect a Maze interaction decision">
+          </div>
+        </div>
+        <div class="decision-card">
+          <span class="micro">Maze · interaction episode 874</span>
+          <h3 id="decision-heading">Inside a decision</h3>
+          <p>Each bar shows the predicted return for one move. The marker identifies the action VIMC took.</p>
+          <div class="action-scores" id="action-scores" aria-label="Predicted returns of the four actions"></div>
+          <div class="target-line"><span>Observed Monte Carlo return</span><strong id="mc-target"></strong></div>
+          <p id="decision-mode" class="decision-mode"></p>
+          <noscript><p>The episode ends with a reward of 1. With a discount of 0.99, action 20 receives a return of 0.970.</p></noscript>
+        </div>
+        </div>
+        <figcaption class="decision-note">Action values are reproduced using the frozen context from this episode. The Monte Carlo target uses the rewards that followed the chosen action, discounted by 0.99 per step.</figcaption>
+      </figure>
+      </details>
+    </div>
+  </section>
+
+  <section id="overview" class="paper-section overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="intro-split">
+        <div><p class="eyebrow section-label">Overview</p><h2 id="overview-title">How can a frozen regressor <em>act from pixels?</em></h2></div>
+        <div class="reading-copy overview-copy">
+          <p>A camera frame shows the bend ahead. Which steering action will pay off? VIMC treats each candidate action as a row in a table and asks a frozen regressor to predict its return.</p>
+          <p>On the discrete tasks, VIMC starts with an empty table and acts randomly in the first episode. Later episodes use ε-greedy action selection. Donkey starts with five expert trajectories. The encoder and regressor keep their weights while completed episodes supply new context rows.</p>
+        </div>
+      </div>
+      <dl class="findings">
+        <div><dt>Warren track progress</dt><dd class="stat">87.12<span>%</span></dd><dd class="finding-note">Mean maximum progress per test episode with VIMC.</dd></div>
+        <div><dt>MiniGrid success</dt><dd class="stat">73.05<span>%</span></dd><dd class="finding-note">Held-out success with VIMC-Pro, up from 48.44% with VIMC.</dd></div>
+        <div><dt>Faster context updates</dt><dd class="stat">164<span>×</span></dd><dd class="finding-note">VIMC vs. ICR-RL at full capacity, as a geometric mean over seven environments.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="episodes" class="paper-section episodes" aria-labelledby="episodes-title">
+    <div class="wrap">
+      <p class="eyebrow section-label">Test episodes</p>
+      <div class="intro-split gallery-intro"><h2 id="episodes-title">Watch the <em>policy act.</em></h2><p class="reading-copy">One recorded episode from each of the seven main environments. Each policy acts greedily with its context fixed throughout the test.</p></div>
+      <div class="gallery">
+        <figure class="episode-viewer">
+          <div class="episode-screen"><video id="episode-video" controls playsinline preload="none" poster="./assets/maze.webp" src="./assets/maze.mp4" aria-label="Maze held-out test episode"></video></div>
+          <figcaption id="episode-caption">
+            <div><span class="micro" id="episode-meta">VIMC · Seed 6 · Test episode 14</span><h3 id="episode-name">Maze</h3><p id="episode-task">Reach the red goal by moving through the open corridors.</p></div>
+            <strong id="episode-outcome">Goal reached in 21 decisions</strong>
+          </figcaption>
+        </figure>
+        <div class="episode-menu enhanced" id="episode-menu" role="group" aria-label="Choose a held-out episode"></div>
+        <noscript><p class="fallback-episodes">More episodes <a href="./assets/minigrid.mp4">FourRooms</a> · <a href="./assets/cleaner.mp4">Cleaner</a> · <a href="./assets/minesweeper.mp4">Minesweeper</a> · <a href="./assets/tetris.mp4">Tetris</a> · <a href="./assets/pac_man.mp4">PacMan</a> · <a href="./assets/warren.mp4">Donkey</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="paper-section results" aria-labelledby="results-title">
+    <div class="wrap">
+      <p class="eyebrow section-label">Experiments</p>
+      <div class="intro-split"><h2 id="results-title">How do the <em>policies compare?</em></h2><p class="reading-copy">VIMC-Pro leads on the held-out task metrics for MiniGrid, Cleaner, Maze, and Tetris. Base VIMC leads on Minesweeper and PacMan. The driving results depend on both the track and the metric.</p></div>
+      <div class="result-panel">
+        <div class="result-controls enhanced">
+          <div class="env-select"><label for="result-env">Environment</label><div class="select-wrap"><select id="result-env"></select></div></div>
+          <div class="metric-switch" role="group" aria-label="Result measure"><button type="button" data-measure="metric" aria-pressed="true">Task metric</button><button type="button" data-measure="return" aria-pressed="false">Test return</button></div>
+        </div>
+        <div id="result-chart" aria-labelledby="chart-heading">
+          <div class="chart-heading"><div><span class="micro" id="chart-env">MiniGrid FourRooms</span><h3 id="chart-heading">Success rate (%)</h3></div><span class="chart-key">Mean ± sample SD</span></div>
+          <table class="bar-table"><caption class="sr-only" id="chart-caption">MiniGrid FourRooms success rates across eight independent seeds</caption><thead class="sr-only"><tr><th>Method</th><th>Mean on a zero-based scale</th><th>Mean and sample standard deviation</th></tr></thead><tbody id="result-rows"></tbody></table>
+          <noscript><p>VIMC-Pro achieved 73.05 ± 10.95% success, VIMC 48.44 ± 12.05%, and PPO 62.50 ± 14.94%. <a href="https://arxiv.org/pdf/2612.01153">Read the full tables.</a></p></noscript>
+          <p class="chart-note" id="chart-note">Each discrete task has 64 instances for online interaction and 32 held-out test instances.</p>
+        </div>
+      </div>
+      <p class="result-foot">Means are computed within each independent run and then summarized across eight seeds. Higher values are better for each displayed measure. <a href="https://arxiv.org/pdf/2612.01153">Full experimental results</a></p>
+    </div>
+  </section>
+
+  <section id="citation" class="paper-section citation" aria-labelledby="citation-title">
+    <div class="wrap citation-layout">
+      <div><p class="eyebrow section-label">Citation</p><h2 id="citation-title">Cite <em>VIMC.</em></h2><p class="citation-meta">arXiv:2612.01153 · December 2026</p><div class="citation-links"><a href="https://arxiv.org/abs/2612.01153">Paper</a><a href="https://github.com/Fir-lat/VIMC">Code</a></div></div>
+      <div class="citation-box"><div class="citation-bar"><span class="micro">BibTeX</span><button class="copy-button enhanced" type="button" id="copy-citation"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></div>
+<pre><code id="bibtex">@misc{li2026visualincontextreinforcementlearning,
+  title = {Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors},
+  author = {Heng-Zhuang Li and Zhen Xu and Hao-Run Cai and Si-Yang Liu and Jun-Peng Jiang and Han-Jia Ye},
+  year = {2026},
+  eprint = {2612.01153},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.01153}
+}</code></pre><span class="sr-only" id="copy-status" role="status"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>VIMC</a><p>School of Artificial Intelligence<br>National Key Laboratory for Novel Software Technology, Nanjing University</p><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
